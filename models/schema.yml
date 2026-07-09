@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: top_story_by_comments
+    description: Top story per month by comment count.
+    columns:
+      - name: id
+        tests: [not_null, unique]
+      - name: comment_count
+        tests: [not_null]
+
+  - name: duckdb_keyword_mentions
+    description: Monthly count of stories mentioning DuckDB.
+    columns:
+      - name: month
+        tests: [not_null, unique]
+
+  - name: top_domains
+    description: Top 20 story domains.
+    columns:
+      - name: domain
+        tests: [not_null, unique]

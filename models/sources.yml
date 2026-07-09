@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  # DuckDB reads the Parquet directly from S3 -- no copy/load step.
+  # {name} expands to each table name below. To point at your own data,
+  # change the bucket/prefix here (globs like *.parquet work too) and,
+  # for a private bucket, create a DuckDB SECRET (TYPE s3) first.
+  - name: hn_external
+    meta:
+      external_location: "s3://us-prd-motherduck-open-datasets/hacker_news/parquet/{name}.parquet"
+    tables:
+      - name: hacker_news_2024_2025

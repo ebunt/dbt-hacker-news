@@ -1,0 +1,16 @@
+s3_ingest:
+  target: local
+  outputs:
+    # Local development: writes tables to a DuckDB file in the project root.
+    local:
+      type: duckdb
+      path: local.db
+      threads: 4
+
+    # Cloud: writes to a MotherDuck database. The database must already exist
+    # (CREATE DATABASE IF NOT EXISTS hacker_news_stats;) and MOTHERDUCK_TOKEN
+    # must be set in the environment -- never hardcode it here.
+    prod:
+      type: duckdb
+      path: "md:hacker_news_stats"
+      threads: 4
